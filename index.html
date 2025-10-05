@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Thailand Adventure – English Fun!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* Общие стили */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.9)),
+                  url('https://images.unsplash.com/photo-1534312552789-9a1e2e8d5d5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=60');
+      background-size: cover;
+      background-attachment: fixed;
+      color: #2c3e50;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    h1 {
+      text-align: center;
+      color: #e67e22;
+      font-size: 28px;
+      margin-bottom: 25px;
+      text-shadow: 1px 1px 2px #fff;
+    }
+    h2 {
+      color: #2980b9;
+      margin: 25px 0 15px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #3498db;
+    }
+    .section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background: #fafafa;
+      border-radius: 15px;
+      border-left: 4px solid #f39c12;
+    }
+    /* Pre-reading */
+    .word-storm input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 2px solid #bdc3c7;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .word-storm label {
+      font-weight: bold;
+      color: #27ae60;
+      display: block;
+      margin-top: 12px;
+    }
+    /* Reading */
+    .highlight {
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+    .highlight:hover {
+      background: #f1c40f;
+      color: #2c3e50;
+    }
+    .place {
+      margin: 18px 0;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border-left: 3px solid #3498db;
+    }
+    /* Post-reading */
+    .question {
+      margin: 15px 0;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #ecf0f1;
+      border-radius: 10px;
+    }
+    .options {
+      margin-top: 8px;
+    }
+    .btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Roboto', sans-serif;
+      margin-top: 15px;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #2980b9;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      display: none;
+    }
+    .correct { color: #27ae60; }
+    .incorrect { color: #e74c3c; }
+    /* Анимация похвалы */
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .star {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0;
+      animation: flyUp 1.5s forwards;
+    }
+    @keyframes flyUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+    }
+    /* Адаптивность */
+    @media (max-width: 600px) {
+      .container { padding: 15px; }
+      h1 { font-size: 24px; }
+      .word-storm input { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌴 Thailand Adventure – English Fun! (A1)</h1>
+
+    <!-- Pre-Reading -->
+    <div class="section">
+      <h2>✏️ Pre-Reading: Word Storm!</h2>
+      <p>Write English words you know!</p>
+      <div class="word-storm">
+        <label>🍍 Fruits (e.g. mango):</label>
+        <input type="text" id="fruit1" placeholder="Word 1">
+        <input type="text" id="fruit2" placeholder="Word 2">
+        <input type="text" id="fruit3" placeholder="Word 3">
+
+        <label>🐘 Animals (e.g. elephant):</label>
+        <input type="text" id="animal1" placeholder="Word 1">
+        <input type="text" id="animal2" placeholder="Word 2">
+        <input type="text" id="animal3" placeholder="Word 3">
+
+        <label>🏖️ Beach (e.g. sea):</label>
+        <input type="text" id="beach1" placeholder="Word 1">
+        <input type="text" id="beach2" placeholder="Word 2">
+        <input type="text" id="beach3" placeholder="Word 3">
+      </div>
+    </div>
+
+    <!-- Reading -->
+    <div class="section">
+      <h2>📖 Reading: My Trip to Thailand!</h2>
+      <div class="place">
+        <strong>1. The Grand Palace (Bangkok)</strong><br>
+        The <span class="highlight" onclick="speak('Grand Palace')">Grand Palace</span> is big and beautiful. It has gold roofs!
+      </div>
+      <div class="place">
+        <strong>2. Wat Pho – The Temple of the Reclining Buddha</strong><br>
+        This temple has a giant golden <span class="highlight" onclick="speak('Buddha')">Buddha</span>. It is lying down!
+      </div>
+      <div class="place">
+        <strong>3. Phuket Island</strong><br>
+        <span class="highlight" onclick="speak('Phuket')">Phuket</span> has white sand and blue sea. You can swim and eat ice cream!
+      </div>
+      <div class="place">
+        <strong>4. Elephants in Chiang Mai</strong><br>
+        Friendly <span class="highlight" onclick="speak('elephants')">elephants</span> eat bananas. You can feed them!
+      </div>
+      <div class="place">
+        <strong>5. Ayutthaya – The Old City</strong><br>
+        <span class="highlight" onclick="speak('Ayutthaya')">Ayutthaya</span> is an old city with stone Buddhas and broken temples.
+      </div>
+      <p style="text-align: center; margin-top: 15px; font-weight: bold; color: #27ae60;">
+        Thailand is amazing! 🇹🇭
+      </p>
+    </div>
+
+    <!-- Post-Reading Tasks -->
+    <div class="section">
+      <h2>✅ Post-Reading Tasks</h2>
+
+      <!-- Task 1: True/False -->
+      <h3>Task 1: True or False?</h3>
+      <div class="question">
+        <p>1. The Grand Palace has gold roofs.</p>
+        <div class="options">
+          <label><input type="radio" name="q1" value="T"> T</label>
+          <label><input type="radio" name="q1" value="F"> F</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>2. The Reclining Buddha is standing up.</p>
+        <div class="options">
+          <label><input type="radio" name="q2" value="T"> T</label>
+          <label><input type="radio" name="q2" value="F"> F</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>3. You can swim on Phuket Island.</p>
+        <div class="options">
+          <label><input type="radio" name="q3" value="T"> T</label>
+          <label><input type="radio" name="q3" value="F"> F</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>4. Elephants in Chiang Mai eat bananas.</p>
+        <div class="options">
+          <label><input type="radio" name="q4" value="T"> T</label>
+          <label><input type="radio" name="q4" value="F"> F</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>5. Ayutthaya is a new city.</p>
+        <div class="options">
+          <label><input type="radio" name="q5" value="T"> T</label>
+          <label><input type="radio" name="q5" value="F"> F</label>
+        </div>
+      </div>
+
+      <!-- Task 2: Fact or Opinion -->
+      <h3>Task 2: Fact or Opinion?</h3>
+      <div class="question">
+        <p>1. The Grand Palace is big and beautiful.</p>
+        <div class="options">
+          <label><input type="radio" name="q6" value="F"> F (Fact)</label>
+          <label><input type="radio" name="q6" value="O"> O (Opinion)</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>2. Ayutthaya was the capital of Thailand long ago.</p>
+        <div class="options">
+          <label><input type="radio" name="q7" value="F"> F</label>
+          <label><input type="radio" name="q7" value="O"> O</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>3. Phuket has white sand and blue sea.</p>
+        <div class="options">
+          <label><input type="radio" name="q8" value="F"> F</label>
+          <label><input type="radio" name="q8" value="O"> O</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>4. Thailand is amazing!</p>
+        <div class="options">
+          <label><input type="radio" name="q9" value="F"> F</label>
+          <label><input type="radio" name="q9" value="O"> O</label>
+        </div>
+      </div>
+      <div class="question">
+        <p>5. Elephants walk slowly.</p>
+        <div class="options">
+          <label><input type="radio" name="q10" value="F"> F</label>
+          <label><input type="radio" name="q10" value="O"> O</label>
+        </div>
+      </div>
+
+      <button class="btn" onclick="checkAnswers()">CallCheck Answers</button>
+      <div id="result" class="result"></div>
+    </div>
+  </div>
+
+  <!-- Анимация похвалы -->
+  <div class="confetti" id="confetti"></div>
+
+  <script>
+    // Озвучка слов
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 1.0;
+        utter.pitch = 1.1;
+        speechSynthesis.speak(utter);
+      }
+    }
+
+    // Проверка ответов
+    function checkAnswers() {
+      const answers = {
+        q1: 'T', q2: 'F', q3: 'T', q4: 'T', q5: 'F',
+        q6: 'O', q7: 'F', q8: 'F', q9: 'O', q10: 'F'
+      };
+
+      let score = 0;
+      let total = 10;
+      let resultHTML = '<h3>Your Results:</h3><ul>';
+
+      for (let i = 1; i <= total; i++) {
+        const name = 'q' + i;
+        const selected = document.querySelector(`input[name="${name}"]:checked`);
+        const userAnswer = selected ? selected.value : '';
+        const correct = answers[name];
+
+        if (userAnswer === correct) {
+          score++;
+          resultHTML += `<li class="correct">✅ Question ${i}: Correct!</li>`;
+        } else {
+          resultHTML += `<li class="incorrect">❌ Question ${i}: Correct answer is <strong>${correct}</strong></li>`;
+        }
+      }
+
+      resultHTML += `</ul><p style="font-size:20px;">You got <strong>${score}/${total}</strong>!</p>`;
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = resultHTML;
+      resultDiv.style.display = 'block';
+
+      // Анимация похвалы, если все правильно или почти все
+      if (score >= 8) {
+        showConfetti();
+        resultDiv.innerHTML += `<p style="color:#e67e22; font-size:22px;">🎉 Great job! You’re a Thailand expert! 👏</p>`;
+      }
+    }
+
+    // Анимация звёздочек
+    function showConfetti() {
+      const container = document.getElementById('confetti');
+      container.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.textContent = '✨';
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.animationDelay = i * 0.05 + 's';
+        container.appendChild(star);
+      }
+      setTimeout(() => container.innerHTML = '', 2000);
+    }
+  </script>
+
+</body>
+</html>
